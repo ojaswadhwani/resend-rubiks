@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070707">
+    <title>Obsidian Cube</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main
+      id="stage"
+      class="stage"
+      tabindex="0"
+      aria-label="Interactive 3D cube. Arrow keys orbit, Enter turns a face, Space pauses or plays, and Home resets."
+    >
+      <p class="message" id="message" role="status">Loading cube…</p>
+    </main>
+    <script type="module">
+      try {
+        const { mountCube } = await import('./main.js');
+        mountCube();
+      } catch (error) {
+        console.error(error);
+        document.querySelector('#message').textContent =
+          error.message === 'WebGL 2 unavailable'
+            ? 'This cube needs a browser with WebGL 2 enabled.'
+            : 'The cube could not load. Check that Three.js is installed.';
+      }
+    </script>
+  </body>
+</html>
